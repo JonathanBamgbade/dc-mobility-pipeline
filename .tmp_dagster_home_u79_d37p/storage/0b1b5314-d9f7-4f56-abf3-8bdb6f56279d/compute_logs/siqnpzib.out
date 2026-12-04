@@ -1,0 +1,62 @@
+Running with dbt=1.12.7
+Registered adapter: postgres=1.11.0
+Found 5 models, 20 data tests, 1 source, 479 macros
+
+Concurrency: 4 threads (target='dev')
+
+1 of 25 START sql view model staging.stg_bikeshare__trips ...................... [RUN]
+1 of 25 OK created sql view model staging.stg_bikeshare__trips ................. [[32mCREATE VIEW[0m in 0.15s]
+2 of 25 START test not_null_stg_bikeshare__trips_ended_at ...................... [RUN]
+3 of 25 START test not_null_stg_bikeshare__trips_ride_id ....................... [RUN]
+4 of 25 START test not_null_stg_bikeshare__trips_started_at .................... [RUN]
+5 of 25 START test unique_stg_bikeshare__trips_ride_id ......................... [RUN]
+3 of 25 PASS not_null_stg_bikeshare__trips_ride_id ............................. [[32mPASS[0m in 0.30s]
+2 of 25 PASS not_null_stg_bikeshare__trips_ended_at ............................ [[32mPASS[0m in 3.54s]
+4 of 25 PASS not_null_stg_bikeshare__trips_started_at .......................... [[32mPASS[0m in 3.53s]
+5 of 25 PASS unique_stg_bikeshare__trips_ride_id ............................... [[32mPASS[0m in 4.18s]
+6 of 25 START sql table model marts.dim_stations ............................... [RUN]
+7 of 25 START sql incremental model marts.fct_trips ............................ [RUN]
+7 of 25 OK created sql incremental model marts.fct_trips ....................... [[32mINSERT 0 677607[0m in 6.41s]
+8 of 25 START test accepted_values_fct_trips_member_type__member__casual ....... [RUN]
+9 of 25 START test accepted_values_fct_trips_rideable_type__classic_bike__electric_bike__docked_bike__electric_scooter  [RUN]
+10 of 25 START test assert_no_negative_durations ............................... [RUN]
+8 of 25 PASS accepted_values_fct_trips_member_type__member__casual ............. [[32mPASS[0m in 0.21s]
+11 of 25 START test not_null_fct_trips_ride_id ................................. [RUN]
+9 of 25 PASS accepted_values_fct_trips_rideable_type__classic_bike__electric_bike__docked_bike__electric_scooter  [[32mPASS[0m in 0.23s]
+10 of 25 PASS assert_no_negative_durations ..................................... [[32mPASS[0m in 0.24s]
+12 of 25 START test unique_fct_trips_ride_id ................................... [RUN]
+11 of 25 PASS not_null_fct_trips_ride_id ....................................... [[32mPASS[0m in 0.25s]
+6 of 25 OK created sql table model marts.dim_stations .......................... [[32mSELECT 874[0m in 7.17s]
+13 of 25 START test not_null_dim_stations_station_id ........................... [RUN]
+14 of 25 START test relationships_fct_trips_end_station_id__station_id__ref_dim_stations_  [RUN]
+15 of 25 START test relationships_fct_trips_start_station_id__station_id__ref_dim_stations_  [RUN]
+13 of 25 PASS not_null_dim_stations_station_id ................................. [[32mPASS[0m in 0.10s]
+16 of 25 START test unique_dim_stations_station_id ............................. [RUN]
+16 of 25 PASS unique_dim_stations_station_id ................................... [[32mPASS[0m in 0.08s]
+15 of 25 PASS relationships_fct_trips_start_station_id__station_id__ref_dim_stations_  [[32mPASS[0m in 0.30s]
+14 of 25 PASS relationships_fct_trips_end_station_id__station_id__ref_dim_stations_  [[32mPASS[0m in 0.31s]
+12 of 25 PASS unique_fct_trips_ride_id ......................................... [[32mPASS[0m in 1.11s]
+17 of 25 START sql table model marts.dim_date .................................. [RUN]
+18 of 25 START sql table model marts.mart_station_daily ........................ [RUN]
+17 of 25 OK created sql table model marts.dim_date ............................. [[32mSELECT 975[0m in 0.13s]
+19 of 25 START test not_null_dim_date_date_day ................................. [RUN]
+20 of 25 START test unique_dim_date_date_day ................................... [RUN]
+19 of 25 PASS not_null_dim_date_date_day ....................................... [[32mPASS[0m in 0.08s]
+20 of 25 PASS unique_dim_date_date_day ......................................... [[32mPASS[0m in 0.08s]
+18 of 25 OK created sql table model marts.mart_station_daily ................... [[32mSELECT 23992[0m in 0.91s]
+21 of 25 START test assert_mart_reconciles_to_fact ............................. [RUN]
+22 of 25 START test not_null_mart_station_daily_arrivals ....................... [RUN]
+23 of 25 START test not_null_mart_station_daily_departures ..................... [RUN]
+24 of 25 START test not_null_mart_station_daily_station_day_key ................ [RUN]
+22 of 25 PASS not_null_mart_station_daily_arrivals ............................. [[32mPASS[0m in 0.11s]
+23 of 25 PASS not_null_mart_station_daily_departures ........................... [[32mPASS[0m in 0.12s]
+25 of 25 START test unique_mart_station_daily_station_day_key .................. [RUN]
+24 of 25 PASS not_null_mart_station_daily_station_day_key ...................... [[32mPASS[0m in 0.14s]
+21 of 25 PASS assert_mart_reconciles_to_fact ................................... [[32mPASS[0m in 0.18s]
+25 of 25 PASS unique_mart_station_daily_station_day_key ........................ [[32mPASS[0m in 0.11s]
+
+Finished running 1 incremental model, 3 table models, 20 data tests, 1 view model in 0 hours 0 minutes and 13.65 seconds (13.65s).
+
+[32mCompleted successfully[0m
+
+Done. PASS=25 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=25

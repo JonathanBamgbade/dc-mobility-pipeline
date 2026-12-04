@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dcpipe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dcpipe}
+      POSTGRES_DB: ${POSTGRES_DB:-warehouse}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dcpipe} -d ${POSTGRES_DB:-warehouse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # `dagster dev` runs the web UI and the scheduler daemon in one process.
+  # Fine for a portfolio project; a production deploy would split them.
+  dagster:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-dcpipe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dcpipe}
+      POSTGRES_DB: ${POSTGRES_DB:-warehouse}
+      DAGSTER_HOME: /opt/dagster_home
+      DBT_PROFILES_DIR: /app/dbt
+      DATA_DIR: /app/data/downloads
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - dagster_home:/opt/dagster_home
+    command: dagster dev -h 0.0.0.0 -p 3000 -m dcpipe.dagster_defs
+
+volumes:
+  pgdata:
+  dagster_home:

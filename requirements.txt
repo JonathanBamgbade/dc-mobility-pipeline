@@ -1,0 +1,12 @@
+# Lower bounds only. After your first successful install, run `pip freeze > requirements.lock`
+# and install from the lock file in CI/Docker for reproducible builds.
+pandas>=2.2
+psycopg[binary]>=3.2
+requests>=2.32
+dagster>=1.9
+dagster-webserver>=1.9
+dagster-dbt>=0.25
+dbt-core>=1.9,<2
+dbt-postgres>=1.9,<2
+pytest>=8
+ruff>=0.6

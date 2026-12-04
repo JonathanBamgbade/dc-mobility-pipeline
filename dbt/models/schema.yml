@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_bikeshare__trips
+    description: Deduplicated, validated trips. One row per ride_id.
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: started_at
+        tests: [not_null]
+      - name: ended_at
+        tests: [not_null]
+      - name: duration_seconds
+        description: Trip length in seconds; never negative (those rows are filtered out).
+      - name: is_short_trip
+        description: True when the trip lasted under 60 seconds (often a false start).
+
+  - name: fct_trips
+    description: One row per trip. Incremental on load time.
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: member_type
+        tests:
+          - accepted_values:
+              values: ["member", "casual"]
+      - name: rideable_type
+        description: New bike types appear over time, so unexpected values warn instead of fail.
+        tests:
+          - accepted_values:
+              values: ["classic_bike", "electric_bike", "docked_bike", "electric_scooter"]
+              config:
+                severity: warn
+      - name: start_station_id
+        description: Null for dockless rides.
+        tests:
+          - relationships:
+              to: ref('dim_stations')
+              field: station_id
+              config:
+                where: "start_station_id is not null"
+      - name: end_station_id
+        description: Null for dockless rides.
+        tests:
+          - relationships:
+              to: ref('dim_stations')
+              field: station_id
+              config:
+                where: "end_station_id is not null"
+
+  - name: dim_stations
+    description: One row per station with its latest known name and coordinates.
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+
+  - name: dim_date
+    description: One row per calendar day in the loaded range.
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: mart_station_daily
+    description: Departures and arrivals per station per day. Feeds dashboards.
+    columns:
+      - name: station_day_key
+        tests: [unique, not_null]
+      - name: departures
+        tests: [not_null]
+      - name: arrivals
+        tests: [not_null]

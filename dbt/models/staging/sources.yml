@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Tables loaded by the Python ingestion step, unmodified apart from typing.
+    schema: raw
+    tables:
+      - name: bikeshare_trips
+        description: One row per Capital Bikeshare trip as published, plus load metadata.
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 45, period: day}

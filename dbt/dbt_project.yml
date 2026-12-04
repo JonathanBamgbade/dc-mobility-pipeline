@@ -1,0 +1,19 @@
+name: dc_mobility
+version: "1.0.0"
+config-version: 2
+profile: dc_mobility
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  dc_mobility:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

@@ -1,0 +1,5 @@
+[32m2026-12-04 13:35:38 -0500[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - b2f4c9c1-b7c0-44ef-967a-8b36494631b3 - 54734 - LOGS_CAPTURED - Capturing logs for process (pid: 54734).
+[32m2026-12-04 13:35:38 -0500[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - b2f4c9c1-b7c0-44ef-967a-8b36494631b3 - 54734 - raw__bikeshare_trips - STEP_START - Started execution of step "raw__bikeshare_trips".
+[32m2026-12-04 13:35:55 -0500[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - b2f4c9c1-b7c0-44ef-967a-8b36494631b3 - 54734 - raw__bikeshare_trips - STEP_OUTPUT - Yielded output "result" of type "Any". (Type check passed).
+[32m2026-12-04 13:35:55 -0500[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - b2f4c9c1-b7c0-44ef-967a-8b36494631b3 - 54734 - raw__bikeshare_trips - ASSET_MATERIALIZATION - Materialized value raw bikeshare_trips.
+[32m2026-12-04 13:35:55 -0500[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - b2f4c9c1-b7c0-44ef-967a-8b36494631b3 - 54734 - raw__bikeshare_trips - STEP_SUCCESS - Finished execution of step "raw__bikeshare_trips" in 16.64s.
