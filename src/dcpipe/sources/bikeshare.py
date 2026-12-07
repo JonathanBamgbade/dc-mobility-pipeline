@@ -1,11 +1,11 @@
 from __future__ import annotations
 
+import re
+import zipfile
 from pathlib import Path
 
 import pandas as pd
 import requests
-import re
-import zipfile
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -25,8 +25,8 @@ def parse_month(month: str) -> tuple[int, int]:
 def month_to_filename(month: str) -> str:
     try:
         parsed_month = parse_month(month)
-    except:
-        raise ValueError(f"Invalid year-month (expected YYYY-MM): {month!r}")
+    except ValueError as err:
+        raise ValueError(f"Invalid year-month (expected YYYY-MM): {month!r}") from err
     month_str = parsed_month[1]
     if month_str < 10:
         month_str = '0' + str(month_str)

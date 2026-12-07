@@ -27,7 +27,7 @@ COLUMNS = [
 def make_rows(n: int = 240, seed: int = 7) -> list[dict]:
     rng = random.Random(seed)
     rows = []
-    for i in range(n):
+    for _i in range(n):
         start = datetime(2024, 3, 1) + timedelta(
             days=rng.randrange(31), hours=rng.randrange(6, 22), minutes=rng.randrange(60),
             seconds=rng.randrange(60),
@@ -46,7 +46,12 @@ def make_rows(n: int = 240, seed: int = 7) -> list[dict]:
             "member_casual": rng.choice(["member", "member", "casual"]),
         }  # fmt: skip
         if electric and rng.random() < 0.5:  # dockless e-bike: no station
-            row.update(start_station_name="", start_station_id="", end_station_name="", end_station_id="")
+            row.update(
+                start_station_name="",
+                start_station_id="",
+                end_station_name="",
+                end_station_id="",
+            )
         rows.append(row)
 
     # --- deliberate problems ---
@@ -55,7 +60,8 @@ def make_rows(n: int = 240, seed: int = 7) -> list[dict]:
         r["started_at"], r["ended_at"] = r["ended_at"], r["started_at"]
     rows[20]["ride_id"] = ""  # 2 missing ride_ids
     rows[21]["ride_id"] = ""
-    rows[30]["ended_at"] = (datetime.fromisoformat(rows[30]["started_at"]) + timedelta(seconds=25)).strftime("%Y-%m-%d %H:%M:%S")  # fmt: skip  # short trip
+    short_end = datetime.fromisoformat(rows[30]["started_at"]) + timedelta(seconds=25)
+    rows[30]["ended_at"] = short_end.strftime("%Y-%m-%d %H:%M:%S")  # short trip
     rows[40]["member_casual"] = "Member"  # mixed case
     rows[41]["member_casual"] = "CASUAL"
     rows[50]["started_at"] = rows[50]["started_at"].replace(" ", "T")  # mixed timestamp format

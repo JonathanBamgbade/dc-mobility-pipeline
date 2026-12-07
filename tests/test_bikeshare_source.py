@@ -47,7 +47,8 @@ def test_read_trips_zip_ignores_macos_metadata(tmp_path):
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
         archive.writestr("__MACOSX/._trips.csv", "junk")
-        archive.writestr("202403-capitalbikeshare-tripdata.csv", "ride_id,member_casual\nA1,member\n")
+        csv_text = "ride_id,member_casual\nA1,member\n"
+        archive.writestr("202403-capitalbikeshare-tripdata.csv", csv_text)
     path = tmp_path / "202403-capitalbikeshare-tripdata.zip"
     path.write_bytes(buffer.getvalue())
 

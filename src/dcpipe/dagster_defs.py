@@ -18,8 +18,6 @@ from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
 from dcpipe.pipeline import run_month
 
-from dagster import Definitions
-
 DBT_DIR = Path(__file__).resolve().parents[2] / "dbt"
 os.environ.setdefault("DBT_PROFILES_DIR", str(DBT_DIR))
 
